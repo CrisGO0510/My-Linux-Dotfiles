@@ -243,7 +243,10 @@ draw() {
 sidebar() {
     trap : USR1
     ui set -t "$CMUX_UI" @sidebar_pid $$
-    printf '\e[?25l'
+    # Con el ratón pedido por la barra, tmux le pasa la rueda y el arrastre en vez de abrir el modo copia,
+    # que congela el dibujo; sin eco para que esos eventos no se pinten
+    stty -echo
+    printf '\e[?25l\e[?1000h'
     while :; do
         # Sin panel de chat (se cerró el último Claude) la ventana ya no tiene nada que mostrar
         (($(ui list-panes -t "$CMUX_UI" | wc -l) > 1)) || exec tmux -L cmux-ui kill-session -t "$CMUX_UI"

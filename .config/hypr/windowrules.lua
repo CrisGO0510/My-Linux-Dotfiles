@@ -132,6 +132,7 @@ floatClasses({
     "^(nm-connection-editor)$",
     "^(org.kde.polkit-kde-authentication-agent-1)$",
     "^(xdg-desktop-portal-gtk)$",
+    "^(termfilechooser)$",                    -- lf como selector de archivos
     "^(Signal)$",                             -- Signal-Gtk
     "^(com.github.rafostar.Clapper)$",        -- Clapper-Gtk
     "^(app.drey.Warp)$",                      -- Warp-Gtk

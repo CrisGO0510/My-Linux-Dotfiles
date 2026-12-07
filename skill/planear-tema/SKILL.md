@@ -196,6 +196,10 @@ nivel <A/B/C> · <presupuesto> · técnicas: <las confirmadas, o «ninguna»>
 - **Preguntas, no respuestas.** Ejercicios, *Capas* y *Dilema* llevan solo el enunciado: sin
   pasos, sin pistas y sin la solución. Quien estudia quiere resolverlo y pide las pistas cuando
   las necesita; un plan que ya trae la respuesta le quita justo el trabajo que lo hace aprender.
+- **Pasos simples.** Cada ejercicio guiado y cada pregunta de *Teoría* pide una sola cosa: si
+  necesita varias, se parte en varios. Al recorrer el plan con Claude, cada mensaje trae una sola
+  idea corta y una sola pregunta, y espera la respuesta antes de seguir; una explicación con
+  tablas y varios casos de golpe no deja ir paso a paso.
 - **Lo de fuera va marcado.** Todo lo que no salga del material del curso lleva su fuente en
   `## Fuentes`. El examen se califica contra el curso: si una fuente externa lo contradice, manda
   el curso y la diferencia se anota en el plan.
