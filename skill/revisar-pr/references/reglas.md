@@ -20,6 +20,7 @@ Severidades: 🔴 bloqueante (rompe una regla dura) · 🟡 mejora (convención 
 | `ENDPOINTS-CENTRAL` | 🔴 | INFRASTRUCTURE_LAYER, CLAUDE.md | URL o `/api/...` fuera de `infrastructure/api/endpoints.ts`. | Agregar la constante en `ENDPOINTS` y usarla. |
 | `DI-INJECT` | 🔴 | CLAUDE.md, documentation.md §8 | `new XRepositoryImpl(...)` o `new XUseCase(...)` en presentation. | `inject(XUseCaseKey)` en el composable; la instancia se crea en el provider del feature. |
 | `HTTP-CLIENT` | 🔴 | CLAUDE.md csj | `import axios` fuera de `infrastructure/api/`. | Recibir el `HttpClient` por constructor. |
+| `HTTP-CLIENT-BYPASS` | 🔴 | decisión del usuario (2026-12-14) | `this.axios.getAxios()` en una línea añadida: el repositorio se salta los métodos de `HttpClient` (`get`/`post`/…), suele ser para tipar algo que `ApiResponse`/`ApiMeta` no tiene (p. ej. `meta.queriedAt`) y obliga a sacar `.data` a mano. **Nunca se descarta**, aunque el mismo patrón exista en otros repositorios del árbol. Excepción: descargas binarias (`responseType: 'blob'`/`arraybuffer`) o cuando se necesitan headers de la respuesta. | Usar `this.axios.get<T>(…)`; si falta un campo en el tipo compartido, agregarlo opcional en `domain/shared/types/ApiResponse.ts` (y listarlo en 🔀 Cambios transversales). |
 | `SFC-TYPES` | 🔴 | CLAUDE.md bac | `interface`/`type` declarado dentro del `<script>` de un `.vue`. | Mover a `types/<kebab-case>.ts` del feature. |
 | `ERROR-HANDLING` (mecánica) | 🔴 | patrón del repo | `catch {}` vacío o con solo un comentario; `try/finally` sin `catch`. | Ver la regla de criterio más abajo. |
 | `NO-CONSOLE` | 🟡 | eslint.config | `console.*` fuera de tests. | Quitar o usar `useNotification`. |
@@ -204,7 +205,8 @@ Toda tabla/listado nuevo debe permitir ordenar en sus columnas de datos:
    `updateSort` se define en el propio composable de lista (ver cualquier `use<Feature>List.ts` existente).
 3. En la vista, `<TableList>` enlaza `@update-sort="updateSort"` además de `@update-page` y `@update-rows-per-page`.
 
-Falta cualquiera de los tres → hallazgo.
+Falta cualquiera de los tres → hallazgo. Ordenar en el front (`sort`/`slice` local sobre los registros) en vez de
+mandar `sortBy`/`sortOrder` al backend también lo es. **Siempre 🔴**: nunca bajar `TABLE-SORT` a 🟡, sea cual sea la variante.
 
 ### `ENUM-STRING` 🟡 — bac (decisión del usuario, 2026-10-13)
 

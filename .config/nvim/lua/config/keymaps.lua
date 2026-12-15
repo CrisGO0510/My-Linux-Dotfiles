@@ -396,6 +396,7 @@ wk.add({
 		desc = "Lazygit",
 	},
 	{ "<leader>gb", "<cmd>Telescope git_branches<CR>", desc = "Git Branches" },
+	{ "<leader>gk", "<cmd>Gitsigns toggle_current_line_blame<CR>", desc = "Git Blame en línea" },
 	{ "<leader>gl", "<cmd>Telescope git_commits<CR>", desc = "Git Log" },
 	{ "<leader>gL", "<cmd>Telescope git_bcommits<CR>", desc = "Git Log (buffer)" },
 	{ "<leader>gS", "<cmd>Telescope git_stash<CR>", desc = "Git Stash" },

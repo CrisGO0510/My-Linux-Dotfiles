@@ -25,6 +25,7 @@ ADDED_LINE_RULES = [
     ("LAYER-DEPS", r"^src/infrastructure/", r"from\s+['\"]@/?presentation\b", r"__tests?__"),
     ("DI-INJECT", r"^src/presentation/.*\.(vue|ts)$", r"\bnew\s+\w+(RepositoryImpl|UseCase)\s*\(", r"__tests?__"),
     ("HTTP-CLIENT", r"\.(vue|ts)$", r"from\s+['\"]axios['\"]", r"(infrastructure/api/|__tests?__|\.(spec|test)\.ts$)"),
+    ("HTTP-CLIENT-BYPASS", r"\.(vue|ts)$", r"\.getAxios\(\)", r"(infrastructure/api/|__tests?__|\.(spec|test)\.ts$)"),
     ("SFC-TYPES", r"\.vue$", r"^\s*(export\s+)?(interface\s+[A-Z]\w*\b|type\s+[A-Z]\w*\s*(<[^>]*>)?\s*=)", None),
     ("PROPS-TYPED", r"\.vue$", r"\bdefine(Props|Emits)\(\s*[\[{]", None),
     # Candidatos de reglas de criterio: el modelo confirma cada uno.

@@ -387,6 +387,24 @@ test_claude_hook_aviso_pausado() {
     verificar hook-pausado "" "$salida"
 }
 
+test_claude_hook_log() {
+    # Arrange
+    setup
+    cmd_crear claude evento
+    cmd_sesion vigilar abc-123
+    local transcript=$TMP/sesion.jsonl
+    mkdir -p "${transcript%.jsonl}/subagents"
+    echo '{"stop_reason":"tool_use"}' > "${transcript%.jsonl}/subagents/agent-x.jsonl"
+    # Act
+    local omitido
+    omitido=$(cmd_claude_hook Stop <<< "${HOOK_STOP/\/x/$transcript}")
+    cmd_claude_hook Stop <<< "$HOOK_STOP" > /dev/null
+    # Assert
+    verificar hook-log-omitido-no-envia "" "$omitido"
+    verificar hook-log-motivos "abc-123 Stop omitido: subagente en curso (agent-x.jsonl)|abc-123 Stop enviado: Terminó" \
+        "$(cut -d' ' -f3- "$(ruta_log_hook)" | paste -sd'|')"
+}
+
 test_limpia_marcas_viejas() {
     # Arrange
     setup

@@ -189,18 +189,24 @@ agentes_en_curso() {
     local dir=$1 f
     [[ -d $dir ]] || return 1
     while IFS= read -r f; do
-        [[ $(tail -n1 -- "$f") == *'"stop_reason":"end_turn"'* ]] || return 0
+        [[ $(tail -n1 -- "$f") == *'"stop_reason":"end_turn"'* ]] || { printf '%s' "${f##*/}"; return 0; }
     done < <(fd -t f -e jsonl --changed-within 30m . "$dir")
     return 1
 }
 
+ruta_log_hook() { printf '%s/claude-hook.log' "$(dir_ultima)"; }
+log_hook() { printf '%s %s %s %s\n' "$(date '+%F %T')" "$1" "$2" "$3" >> "$(ruta_log_hook)"; }
+
 cmd_claude_hook() {
-    local evento=${1:-} json id cwd mensaje transcript
+    local evento=${1:-} json id cwd mensaje transcript agente
     json=$(cat)
     id=$(campo_json "$json" session_id)
     [[ $id =~ ^[A-Za-z0-9-]+$ && -e $(dir_sesiones)/$id ]] || return 0
     transcript=$(campo_json "$json" transcript_path)
-    [[ -n $transcript ]] && agentes_en_curso "${transcript%.jsonl}/subagents" && return 0
+    if [[ -n $transcript ]] && agente=$(agentes_en_curso "${transcript%.jsonl}/subagents"); then
+        log_hook "$id" "$evento" "omitido: subagente en curso ($agente)"
+        return 0
+    fi
     cwd=$(campo_json "$json" cwd)
     cwd=${cwd%/}
     case $evento in
@@ -211,7 +217,12 @@ cmd_claude_hook() {
             ;;
         *) return 0 ;;
     esac
-    cmd_enviar claude "Claude · ${cwd##*/}" "$mensaje"
+    if cmd_enviar claude "Claude · ${cwd##*/}" "$mensaje"; then
+        log_hook "$id" "$evento" "enviado: $mensaje"
+    else
+        log_hook "$id" "$evento" "falló el envío"
+        return 1
+    fi
 }
 
 # Las revisiones corren en el subshell de revisar_uno con las claves del aviso ya cargadas.
@@ -364,7 +375,7 @@ main() {
     [[ $# -eq 0 ]] || shift
     case $cmd in
         lista | crear | pausar | reanudar | borrar | mover | enviar | sesion | revisar) "cmd_$cmd" "$@" ;;
-        claude-hook) (cmd_claude_hook "$@") 2> /dev/null || true ;;
+        claude-hook) (cmd_claude_hook "$@") 2>> "$(ruta_log_hook)" || true ;;
         *) die "uso: avisos {lista|crear|pausar|reanudar|borrar|mover|enviar|sesion|claude-hook|revisar}" ;;
     esac
 }
