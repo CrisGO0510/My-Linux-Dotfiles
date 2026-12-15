@@ -33,3 +33,4 @@ data
 
 # Caché de skills sincronizadas por Claude Code (~/.claude/skills -> skill/)
 skill/synced/
+skill/.trash/
