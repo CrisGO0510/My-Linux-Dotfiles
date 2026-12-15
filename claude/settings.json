@@ -55,11 +55,16 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "xhigh"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark-daltonized",
   "editorMode": "vim",
-  "agentPushNotifEnabled": false
+  "agentPushNotifEnabled": false,
+  "model": "sonnet",
+  "switchModelsOnFlag": false
 }
