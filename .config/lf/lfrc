@@ -24,11 +24,48 @@ map D trash-confirm
 
 map gt cd ~/.local/share/Trash/files
 map gn cd ~/Documents/obsidian
+map gr remoto
+map gR remoto-desmontar
 map gy &{{ printf '%s' "$fx" | wl-copy && lf -remote "send $id echo Ruta copiada" }}
 map ? ${{ glow -p ~/.config/lf/maps.md }}
 
 
 # --- Funciones ---
+# Home de la otra máquina (pc <-> laptop) montado por sshfs en ~/remoto/<host>
+cmd remoto &{{
+    [ "$(cat /etc/hostname)" = pc ] && otro=laptop || otro=pc
+    dir="$HOME/remoto/$otro"
+    mkdir -p "$dir"
+    if ! mountpoint -q "$dir"; then
+        lf -remote "send $id echo Montando $otro..."
+        sshfs "$otro:" "$dir" -o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,BatchMode=yes \
+            || { lf -remote "send $id echoerr No se pudo montar $otro"; exit 1; }
+    fi
+    lf -remote "send $id cd \"$dir\""
+}}
+
+cmd remoto-desmontar &{{
+    case "$PWD" in "$HOME"/remoto*) lf -remote "send $id cd ~" ;; esac
+    for dir in "$HOME"/remoto/*/; do
+        mountpoint -q "$dir" && fusermount3 -uz "$dir"
+        rmdir "$dir" 2>/dev/null
+    done
+    rmdir "$HOME/remoto" 2>/dev/null
+    lf -remote "send $id echo Remoto desmontado"
+}}
+
+# El header marca cuando se está dentro de la otra máquina
+cmd on-cd &{{
+    case "$PWD" in
+        "$HOME"/remoto/*)
+            dir="${PWD#"$HOME"/remoto/}"; dir="${dir%%/*}"
+            lf -remote "send $id set promptfmt \"\\033[33;1m remoto $dir\\033[0m \\033[90m\\033[0m \\033[36;1m %w\\033[0m\"" ;;
+        *)
+            lf -remote "send $id set promptfmt \"\\033[35;1m %u\\033[0m \\033[90m\\033[0m \\033[36;1m %w\\033[0m\"" ;;
+    esac
+}}
+on-cd
+
 cmd drag_files ${{
     OPTIONS="-x -n -a -b -H 400 -W 400"
     setsid -f ripdrag $OPTIONS ./* >/dev/null 2>&1
@@ -227,7 +264,7 @@ cmd create ${{
 
 
 cmd search ${{
-    res=$(fd --type f --hidden --follow --exclude .git | \
+    res=$(fd --type f --hidden --follow --one-file-system --exclude .git | \
         fzf --layout=reverse --border --height=80% --prompt='Buscar Archivo > ' \
             --preview 'bat --color=always --style=numbers --line-range=:500 {}' \
             --bind 'ctrl-j:down,ctrl-k:up,ctrl-d:preview-page-down,ctrl-u:preview-page-up')
@@ -238,7 +275,7 @@ cmd search ${{
 }}
 
 cmd jump ${{
-    res=$(fd --type d --hidden --follow --exclude .git | \
+    res=$(fd --type d --hidden --follow --one-file-system --exclude .git | \
         fzf --layout=reverse --border --height=80% --prompt='Ir a Carpeta > ' \
             --preview 'tree -L 2 -C {}' \
             --bind 'ctrl-j:down,ctrl-k:up,ctrl-d:preview-page-down,ctrl-u:preview-page-up')

@@ -69,6 +69,8 @@
 | `F` | Saltar a carpeta (FZF) |
 | `gt` | Ir a la papelera |
 | `gn` | Ir al vault de Obsidian |
+| `gr` | Ir al home de la otra máquina (sshfs) |
+| `gR` | Desmontar la otra máquina |
 | `gy` | Copiar la ruta al portapapeles |
 
 ### Operaciones

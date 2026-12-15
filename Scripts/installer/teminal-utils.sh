@@ -37,6 +37,7 @@ PACKAGES=(
     lf
     glow
     ripdrag
+    sshfs
     ffmpegthumbnailer
     poppler           # pdftoppm para preview de PDFs
     unzip
