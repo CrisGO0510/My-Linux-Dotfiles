@@ -44,15 +44,24 @@ show() { core switch-client -c "$(chat_tty)" -t "$1"; }
 
 # El borde del chat toma el color del modo vim de la sesión de Claude que muestra. @vim vive en el core y
 # el estilo en el ui, así que se copia a @claude_vim (ui.conf lo lee) solo cuando cambia.
+# Con una pregunta o un permiso abiertos (@state waiting) el teclado es del diálogo, cuyo modo vim no llega al
+# statusline: se lee de su pie en pantalla (-- INSERT --) y queda como DIALOG-INSERT o DIALOG-NORMAL.
+# Hooks y statusline lanzan refresh a la vez: sin el candado, uno que leyó antes del diálogo pisa el DIALOG del otro
 sync_border() {
     local -A vim=()
-    local tty v s
-    while IFS='|' read -r tty v; do
+    local tty st v s pane lock
+    exec {lock}>"${XDG_RUNTIME_DIR:-/tmp}/cmux-sync.lock"
+    flock "$lock"
+    while IFS='|' read -r tty st v pane; do
+        if [[ $st == waiting ]]; then
+            if core capture-pane -p -t "$pane" | tail -n 4 | rg -qF -- '-- INSERT --'; then v=DIALOG-INSERT; else v=DIALOG-NORMAL; fi
+        fi
         vim[$tty]=$v
-    done < <(core list-clients -F '#{client_tty}|#{@vim}' 2>/dev/null)
+    done < <(core list-clients -F '#{client_tty}|#{@state}|#{@vim}|#{pane_id}' 2>/dev/null)
     while IFS='|' read -r s tty v; do
         [[ ${vim[$tty]-} != "$v" ]] && ui set -t "$s" @claude_vim "${vim[$tty]-}"
     done < <(ui list-panes -a -f '#{pane_at_right}' -F '#{session_name}|#{pane_tty}|#{@claude_vim}' 2>/dev/null)
+    exec {lock}>&-
 }
 
 refresh() {
@@ -122,6 +131,31 @@ visual() {
     core copy-mode -t "$(chat '#{pane_id}')"
 }
 
+# El modo de copia congela la pantalla y se queda las teclas: se sale, Claude desplaza y se vuelve a entrar
+# en la misma fila. shortcut: espera fija de 0.1 s a que Claude redibuje; súbela si a veces copia lo de antes
+scroll() {
+    local p y
+    p=$(chat '#{pane_id}')
+    y=$(core display -p -t "$p" '#{copy_cursor_y}')
+    core send -t "$p" -X cancel
+    core send-keys -t "$p" "$1"
+    sleep 0.1
+    core copy-mode -t "$p"
+    core send -t "$p" -X top-line
+    ((y)) && core send -t "$p" -N "$y" -X cursor-down
+    ui set -t "$CMUX_UI" @copy 1 \; set -u -t "$CMUX_UI" @copy_sel
+}
+
+# El p/P del vim de Claude solo ve su registro interno: se pega el portapapeles con a/i + pegado entre corchetes + Esc.
+# Por ssh no hay wl-paste y se usa el último buffer de tmux (lo copiado en el modo de copia)
+paste() {
+    local p t
+    p=$(chat '#{pane_id}')
+    t=$(wl-paste -n 2>/dev/null) || t=$(core save-buffer - 2>/dev/null) || return
+    core set-buffer -b cmux-paste -- "$t"
+    core send-keys -t "$p" "$1" \; paste-buffer -p -d -b cmux-paste -t "$p" \; send-keys -t "$p" Escape
+}
+
 key() {
     local d
     case $1 in
@@ -132,6 +166,8 @@ key() {
         narrow) widen -4 ;;
         widen) widen 4 ;;
         v) visual ;;
+        scroll) scroll "$2" ;;
+        paste) paste "$2" ;;
         n)
             ui display-popup -E -c "$(ui list-clients -t "$CMUX_UI" -F '#{client_name}')" \
                 -w 60% -h 50% "'$self' _pick '$CMUX_UI'"
@@ -183,7 +219,7 @@ pick() {
 # Al salir del modo de copia (y, Esc) la ventana deja de marcarse en copia
 modesync() {
     for CMUX_UI in $(ui list-sessions -F '#{session_name}' 2>/dev/null); do
-        [[ $(ui show -qv -t "$CMUX_UI" @copy) == 1 && $(chat '#{pane_in_mode}') != 1 ]] && ui set -u -t "$CMUX_UI" @copy
+        [[ $(ui show -qv -t "$CMUX_UI" @copy) == 1 && $(chat '#{pane_in_mode}') != 1 ]] && ui set -u -t "$CMUX_UI" @copy \; set -u -t "$CMUX_UI" @copy_sel
     done
     refresh
 }
