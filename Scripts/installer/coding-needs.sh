@@ -39,6 +39,7 @@ PACKAGES=(
     # Node
     nodejs
     npm
+    fnm
 
     # Rust
     rustup

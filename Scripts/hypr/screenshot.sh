@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # -----------------------------------------------------
 # Configuración de Slurp (Elimina el marco negro)
@@ -34,7 +34,7 @@ confDir="${XDG_CONFIG_HOME:-$HOME/.config}"
 swpy_dir="${confDir}/swappy"
 save_dir="${2:-$XDG_PICTURES_DIR/Screenshots}"
 save_file=$(date +'%d%m%y_%Hh%Mm%Ss_screenshot.png')
-temp_screenshot="/tmp/screenshot.png"
+temp_screenshot=$(mktemp --suffix=.png)
 
 mkdir -p "$save_dir"
 mkdir -p "$swpy_dir"
@@ -56,13 +56,13 @@ EOF
 # Ejecución de captura
 case $1 in
 p) # Todas las pantallas
-	grimblast copysave screen $temp_screenshot && restore_shader && swappy -f $temp_screenshot ;;
+	grimblast copysave screen "$temp_screenshot" && restore_shader && swappy -f "$temp_screenshot" ;;
 s) # Área o ventana
-	grimblast copysave area $temp_screenshot && restore_shader && swappy -f $temp_screenshot ;;
+	grimblast copysave area "$temp_screenshot" && restore_shader && swappy -f "$temp_screenshot" ;;
 sf) # Área congelada (Evita que el marco negro aparezca por retraso de renderizado)
-	grimblast --freeze copysave area $temp_screenshot && restore_shader && swappy -f $temp_screenshot ;;
+	grimblast --freeze copysave area "$temp_screenshot" && restore_shader && swappy -f "$temp_screenshot" ;;
 m) # Monitor actual
-	grimblast copysave output $temp_screenshot && restore_shader && swappy -f $temp_screenshot ;;
+	grimblast copysave output "$temp_screenshot" && restore_shader && swappy -f "$temp_screenshot" ;;
 *) # Opción inválida
 	print_error ;;
 esac

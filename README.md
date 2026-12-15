@@ -6,8 +6,8 @@ Bienvenido a mi configuración personal para **Arch Linux**. Este repositorio ge
 
 | Directorio | Descripción |
 | :--- | :--- |
-| **`.config/`** | Configuraciones de aplicaciones (Hyprland, Nvim, Eww, Lf, Kitty, etc.). |
-| **`assets/`** | Recursos gráficos (Wallpapers, iconos, imágenes para Rofi/Eww). |
+| **`.config/`** | Configuraciones de aplicaciones (Hyprland, Nvim, Quickshell, Lf, Kitty, etc.). |
+| **`assets/`** | Recursos gráficos (Wallpapers, iconos, imágenes de lockscreen). |
 | **`Scripts/`** | Scripts de automatización, utilidades del sistema e instaladores. |
 | **`.zshrc`** | Configuración del shell ZSH. |
 | **`.gitignore`** | Archivos excluidos del control de versiones. |
@@ -71,7 +71,10 @@ Desde Hyprland 0.55 la configuración se escribe en **Lua** (hyprlang está depr
 *   **Configuración Base:** `hyprland.lua` es el punto de entrada y carga el resto con `require()`: `keybindings.lua`, `windowrules.lua`, `monitors.lua`.
 *   **Animaciones:** `animations.lua`.
 *   **Temas:** Colores en `themes/theme.lua` y `themes/common.lua`; reglas de ventana en `windowrules.lua`.
-*   **Bloqueo:** la pantalla de bloqueo es una capa viva de Quickshell (`Scripts/hypr/lock.sh`).
+*   **Bloqueo:** la pantalla de bloqueo es una capa viva de Quickshell (`Scripts/hypr/lock.sh`), no hyprlock.
+*   **Inactividad:** `hypridle.conf` (hyprlang) no bloquea por inactividad: solo bloquea antes de suspender.
+*   **Polkit:** `polkit-kde-agent` como agente de autenticación.
+*   **Cierre de sesión:** `wlogout` con un único estilo (`layout_1` / `style_1.css`), lanzado por `Scripts/hypr/logoutlaunch.sh`.
 
 Hyprland elige el gestor de configuración **una sola vez al arrancar**: si tocas `hyprland.lua`
 basta con guardarlo (recarga sola), pero crearlo o quitarlo exige reiniciar la sesión.
@@ -82,26 +85,32 @@ basta con guardarlo (recarga sola), pero crearlo o quitarlo exige reiniciar la s
 
 ### Neovim (`.config/nvim`)
 Un IDE completo basado en Lua y gestionado con **Lazy.nvim**.
-*   Modularizado en `lua/plugins/` (Categorías: UI, Coding, Editor).
+*   Modularizado en `lua/plugins/` (core, ui, editing, languages, code_intelligence, navigation, colorschemes, notes).
+*   Stacks de LSP excluyentes en `lua/plugins/stacks/` (vue, angular, typescript, rust, python): se activan descomentando su `import` en `lua/config/lazy.lua`.
 *   Incluye LSP, Autocompletado, Treesitter y soporte para depuración.
 
 ### Quickshell — barra (`.config/quickshell/bar`)
 Barra de estado en QML/Qt (reemplaza a Eww). Idéntica en todos los monitores e independiente de resolución.
 *   Datos por servicios nativos reactivos (Pipewire, UPower, MPRIS, SystemTray, Hyprland) y lecturas de `/proc`/`/sys`; sin polling de scripts.
-*   Incluye el **servidor de notificaciones** nativo (reemplaza a swaync): toasts en pantalla + historial en el panel de stats.
+*   Incluye el **servidor de notificaciones** nativo (swaync ya no se usa): toasts en pantalla + historial en el panel de stats.
 *   Se lanza con `qs -c bar`. El lockscreen vive aparte en `.config/quickshell/lock`.
 
 ### Rofi (`.config/rofi`)
 Lanzador de aplicaciones y menús.
-*   Incluye múltiples estilos en `styles/`.
+*   Tema en `azure-colors.rasi` y `config.rasi`; ayuda de atajos en `keybinds.rasi`.
 
 ### Lf (`.config/lf`)
 Gestor de archivos de terminal.
 *   Configurado con iconos y previsualización de imágenes.
 *   Scripts `cleaner` y `previewer` incluidos para gestionar la vista previa.
+*   `D` manda a la papelera freedesktop (`~/.local/share/Trash`) y `gy` copia la ruta al portapapeles.
 
-### Scripts Personalizados (`~/Scripts`)
-Scrips de uso diario ubicados en `$HOME/Scripts`:
+### Scripts (`Scripts/`)
+*   `Scripts/hypr/`: ayudantes que lanzan los atajos y el autostart de Hyprland (wallpaper, captura, volumen, portapapeles, bloqueo...).
+*   `Scripts/trash-cleanup.sh`: vaciado de la papelera según `DeletionDate` (más de 30 días); lo ejecuta `trash-cleanup.timer` (systemd de usuario) a diario.
+*   Node se gestiona con **fnm** (`fnm env --use-on-cd` en `.zshrc`), instalado por `coding-needs.sh`; `hyprland-apps.sh` incluye también `xdotool`.
+
+
 ---
 
 ## 🖼️ Atajos de Teclado Importantes

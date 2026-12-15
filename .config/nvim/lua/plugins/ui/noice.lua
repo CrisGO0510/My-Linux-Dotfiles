@@ -19,10 +19,7 @@ return {
 			{
 				filter = {
 					event = "msg_show",
-					any = {
-						{ find = "written" },
-						{ find = "deprecated" },
-					},
+					find = "written",
 				},
 				opts = { skip = true },
 			},

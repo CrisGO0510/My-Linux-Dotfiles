@@ -1,11 +1,6 @@
 .env
 
-# custom files
-custom/
-
-# temp files directories
-cache/
-log/
+# archivos temporales
 *.swp
 .DS_Store
 
@@ -22,11 +17,9 @@ log/
 tt.*
 .tests
 doc/tags
-debug
 .repro
 foo.*
 *.log
-data
 
 # Artefactos de brainstorming (companion visual)
 .superpowers/

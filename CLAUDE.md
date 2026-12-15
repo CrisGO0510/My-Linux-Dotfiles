@@ -25,7 +25,7 @@ Editing a deployed config and editing the repo file are the same action (it's a 
 
 ## Architecture / layout
 
-- **`.config/`** — per-app configs, the bulk of the repo. Each subdir is one app (hypr, nvim, eww, rofi, kitty, lf, swaync, wlogout, fastfetch, systemd).
+- **`.config/`** — per-app configs, the bulk of the repo. Each subdir is one app (hypr, nvim, eww, rofi, kitty, lf, wlogout, fastfetch, systemd).
 - **`Scripts/`** — runtime automation. `Scripts/hypr/*.sh` are invoked by Hyprland keybinds and `exec-once` (wallpaper, screenshot, volume, clipboard, etc.). `Scripts/installer/` is setup-time only.
 - **`assets/`** — wallpapers, lockscreen images, icons referenced by configs.
 - **`claude/`** — global Claude Code config shared by all machines: `CLAUDE.md` (personal rules) and `agents/` (subagents). Excluded from stow; linked by hand as `~/.claude/CLAUDE.md` and `~/.claude/agents`.
@@ -51,11 +51,11 @@ Two gotchas:
 
 Lua config, Lazy.nvim plugin manager. `init.lua` sets leader then loads `config.options` → `config.lazy` → `config.keymaps` → `config.autocmds`. Plugins are organized into spec groups imported in `lua/config/lazy.lua`: `core`, `ui`, `editing`, `languages`, `code_intelligence`, `navigation`, `colorschemes`.
 
-**Language stacks** (`lua/plugins/stacks/`: vue, angular, typescript, rust) are mutually-exclusive LSP bundles. Each stack *owns its LSP entirely* — you enable a stack by uncommenting its `{ import = "plugins.stacks.<name>" }` line in `lua/config/lazy.lua`; a commented stack means that LSP never loads. Only enable the stack(s) you need to avoid LSP conflicts (notably the Vue/ts_ls hybrid setup, which has delicate `dynamicRegistration` workarounds — see comments in `stacks/vue.lua`).
+**Language stacks** (`lua/plugins/stacks/`: vue, angular, typescript, rust, python) are mutually-exclusive LSP bundles. Each stack *owns its LSP entirely* — you enable a stack by uncommenting its `{ import = "plugins.stacks.<name>" }` line in `lua/config/lazy.lua`; a commented stack means that LSP never loads. Only enable the stack(s) you need to avoid LSP conflicts (notably the Vue/ts_ls hybrid setup, which has delicate `dynamicRegistration` workarounds — see comments in `stacks/vue.lua`).
 
 `lua/config/component-navigation.lua` is a custom framework-aware navigation system (detects Vue/Angular projects by marker files) — not a plugin.
 
-After install on a new machine: open nvim (Lazy auto-installs), then `:Mason` to install LSP binaries (e.g. `vue-language-server`, `typescript-language-server`), then `:Copilot setup`.
+After install on a new machine: open nvim (Lazy auto-installs), then `:Mason` to install LSP binaries (e.g. `vue-language-server`, `typescript-language-server`).
 
 ### Shell (`.zshrc`)
 

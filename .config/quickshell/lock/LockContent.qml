@@ -15,7 +15,7 @@ FocusScope {
 
     Keys.onEscapePressed: if (content.preview) Qt.quit()
 
-    property string avatar:     "/home/cris/dotfiles/assets/hoshino_ai.png"
+    property string avatar:     Quickshell.env("HOME") + "/dotfiles/assets/hoshino_ai.png"
     property color  accent:     "#b496ff"
     property color  accentSoft: "#c8aaff"
     property color  cardBg:     Qt.rgba(0.12, 0.04, 0.20, 0.55)
@@ -63,7 +63,7 @@ FocusScope {
     property string wxCond: ""
     Process {
         id: wxProc
-        command: ["bash", "-c", "/home/cris/dotfiles/Scripts/hypr/lock-weather.sh line"]
+        command: ["bash", "-c", "$HOME/dotfiles/Scripts/hypr/lock-weather.sh line"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
@@ -109,7 +109,7 @@ FocusScope {
         }
 
         Image {
-            source: "file:///home/cris/dotfiles/assets/fx/corner.png"
+            source: "file://" + Quickshell.env("HOME") + "/dotfiles/assets/fx/corner.png"
             anchors.top: parent.top
             anchors.left: parent.left
             width: content.cornerSize
@@ -121,7 +121,7 @@ FocusScope {
             z: 5
         }
         Image {
-            source: "file:///home/cris/dotfiles/assets/fx/corner.png"
+            source: "file://" + Quickshell.env("HOME") + "/dotfiles/assets/fx/corner.png"
             anchors.top: parent.top
             anchors.right: parent.right
             width: content.cornerSize

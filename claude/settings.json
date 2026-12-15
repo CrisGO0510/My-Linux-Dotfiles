@@ -65,6 +65,5 @@
   "theme": "dark-daltonized",
   "editorMode": "vim",
   "agentPushNotifEnabled": false,
-  "model": "sonnet",
   "switchModelsOnFlag": false
 }

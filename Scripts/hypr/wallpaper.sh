@@ -4,7 +4,7 @@
 # Now automatically generates images for Rofi Azure Dreams theme
 
 DOTFILES="$HOME/dotfiles/assets"
-WALL="/home/cris/dotfiles/assets/eyes.png"
+WALL="$DOTFILES/eyes.png"
 
 # Rofi sync paths
 ROFI_TEMP_DIR="/tmp/rofi_wallpapers"
@@ -43,13 +43,13 @@ else
 fi
 
 # Configure hyprpaper
-cat > /tmp/hyprpaper.conf <<EOF
+cat > "$XDG_RUNTIME_DIR/hyprpaper.conf" <<EOF
 preload = $WALL
 splash = false
 EOF
 
 echo "🖼️  Starting hyprpaper..."
-hyprpaper -c /tmp/hyprpaper.conf &
+hyprpaper -c "$XDG_RUNTIME_DIR/hyprpaper.conf" &
 
 sleep 0.5
 

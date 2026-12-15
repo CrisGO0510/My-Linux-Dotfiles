@@ -30,7 +30,7 @@ if [[ $EUID -eq 0 ]]; then
     exit 1
 fi
 
-if [[ ! -w $MEM_SLEEP_PATH && ! -r $MEM_SLEEP_PATH ]]; then
+if [[ ! -r $MEM_SLEEP_PATH ]]; then
     error "$MEM_SLEEP_PATH no existe: el kernel no expone modos de suspension."
     exit 1
 fi

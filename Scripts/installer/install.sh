@@ -48,7 +48,7 @@ Se ejecutaran en orden:
   7. coding-needs.sh       (nodejs, rust, python, neovim)
   8. lid-behavior.sh       (cerrar la tapa no suspende; requiere sudo)
   9. suspend-deep.sh       (suspension S3 en vez de s2idle; requiere sudo)
- 10. hibernate-setup.sh  (swapfile + suspend-then-hibernate; requiere sudo)
+ 10. hibernate-setup.sh    (swapfile + suspend-then-hibernate; requiere sudo)
  11. stow                  (symlinks de dotfiles a \$HOME)
 
 EOF

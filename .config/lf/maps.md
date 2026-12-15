@@ -69,6 +69,7 @@
 | `F` | Saltar a carpeta (FZF) |
 | `gt` | Ir a la papelera |
 | `gn` | Ir al vault de Obsidian |
+| `gy` | Copiar la ruta al portapapeles |
 
 ### Operaciones
 

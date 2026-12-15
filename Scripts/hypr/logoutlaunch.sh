@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # Chequear si jq está instalado
 if ! command -v jq &> /dev/null; then
@@ -44,22 +44,11 @@ y_log=$(( y_mon * SCALE_UNIT / hypr_scale ))
 # el boton "crezca" al pasar por encima.
 PCT_MARGIN_1=28
 PCT_HOVER_1=23
-PCT_MARGIN_X_2=35
-PCT_MARGIN_Y_2=25
-PCT_HOVER_X_2=32
-PCT_HOVER_Y_2=20
 PCT_FONT=2
 
-case "${wlogoutStyle}" in
-    1)  wlColms=5
-        mgn=$(( y_log * PCT_MARGIN_1 / 100 ))
-        hvr=$(( y_log * PCT_HOVER_1 / 100 )) ;;
-    2)  wlColms=2
-        x_mgn=$(( x_log * PCT_MARGIN_X_2 / 100 ))
-        y_mgn=$(( y_log * PCT_MARGIN_Y_2 / 100 ))
-        x_hvr=$(( x_log * PCT_HOVER_X_2 / 100 ))
-        y_hvr=$(( y_log * PCT_HOVER_Y_2 / 100 )) ;;
-esac
+wlColms=5
+mgn=$(( y_log * PCT_MARGIN_1 / 100 ))
+hvr=$(( y_log * PCT_HOVER_1 / 100 ))
 
 fntSize=$(( y_log * PCT_FONT / 100 ))
 BtnCol="white"
@@ -67,7 +56,7 @@ active_rad=20
 button_rad=32
 
 # Exportar variables para el CSS
-export fntSize BtnCol active_rad button_rad mgn hvr x_mgn y_mgn x_hvr y_hvr
+export fntSize BtnCol active_rad button_rad mgn hvr
 
 # Renderizar el CSS
 wlStyle="$(envsubst < $wlTmplt)"

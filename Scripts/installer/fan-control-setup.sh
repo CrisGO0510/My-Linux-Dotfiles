@@ -153,7 +153,8 @@ candidatos_it87() {
 probar_it87() {
     local args="$1"
     sudo modprobe -r it87 2>/dev/null || true
-    # shellcheck disable=SC2086  -- $args se quiere partir en palabras
+    # $args se quiere partir en palabras
+    # shellcheck disable=SC2086
     sudo modprobe it87 $args 2>/dev/null || return 1
     hwmon_names | grep -q '^it8'
 }

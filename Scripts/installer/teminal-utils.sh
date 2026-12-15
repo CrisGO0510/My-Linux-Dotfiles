@@ -41,7 +41,7 @@ PACKAGES=(
     poppler           # pdftoppm para preview de PDFs
     unzip
     unrar
-    p7zip
+    7zip
     libarchive        # provee bsdtar (preview de .iso en lf)
     zip               # lfrc usa zip para comprimir
     trash-cli         # lfrc mapea D a trash-confirm

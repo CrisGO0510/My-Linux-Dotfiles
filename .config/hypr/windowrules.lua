@@ -61,7 +61,6 @@ applyOpacity(OPACITY_UTILITY, {
     "^(nm-applet)$",
     "^(nm-connection-editor)$",
     "^(org.kde.polkit-kde-authentication-agent-1)$",
-    "^(polkit-gnome-authentication-agent-1)$",
     "^(org.freedesktop.impl.portal.desktop.gtk)$",
     "^(org.freedesktop.impl.portal.desktop.hyprland)$",
 })

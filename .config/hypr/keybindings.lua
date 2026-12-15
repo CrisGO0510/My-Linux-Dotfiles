@@ -99,7 +99,7 @@ hl.bind(MOD .. " + Backspace", hl.dsp.exec_cmd(SCR_PATH .. "/logoutlaunch.sh"), 
 -- El wallpaper se lanza aparte: `qs -c bar` se queda en primer plano y
 -- bloquearia cualquier comando encadenado detras.
 hl.bind("CTRL + ALT + W", function()
-    hl.exec_cmd("if qs list --all 2>/dev/null | grep -q quickshell/bar/shell.qml; then qs -c bar kill; else qs -c bar; fi")
+    hl.exec_cmd("if qs list --all 2>/dev/null | rg -q quickshell/bar/shell.qml; then qs -c bar kill; else qs -c bar; fi")
     hl.exec_cmd(SCR_PATH .. "/wallpaper.sh")
 end, { description = "Alternar barra Quickshell y refrescar wallpaper" })
 

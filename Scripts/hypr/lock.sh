@@ -2,10 +2,10 @@
 #
 # Lanza el lockscreen en Quickshell (capa viva con blur del compositor).
 # Evita instancias duplicadas: si ya hay un lock corriendo, no abre otro
-# (importante porque hypridle llama esto en idle Y antes de suspender).
+# (importante porque hypridle lo llama antes de suspender y SUPER+ESC también).
 #
 # Config del lock: ~/.config/quickshell/lock/ (shell.qml + LockContent.qml)
-# Blur: layerrule sobre el namespace "quickshell-lock" en windowrules.conf
+# Blur: layerrule sobre el namespace "quickshell-lock" en windowrules.lua
 #
 set -euo pipefail
 

@@ -4,8 +4,20 @@
 # ==============================================================================
 POKEMON_SPRITE_GENS="3,4"
 
-(( $+commands[pokemon-colorscripts] )) && \
-  pokemon-colorscripts --no-title -r $POKEMON_SPRITE_GENS
+if (( $+commands[pokemon-colorscripts] )); then
+  # Se muestra el sprite que dejó preparado la terminal anterior y se genera el
+  # siguiente en segundo plano: generarlo aquí retrasaba el prompt ~40 ms.
+  _poke_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/pokemon"
+  [[ -d ${_poke_cache:h} ]] || mkdir -p ${_poke_cache:h}
+  if [[ -s $_poke_cache ]]; then
+    command cat -- $_poke_cache
+  else
+    pokemon-colorscripts --no-title -r $POKEMON_SPRITE_GENS
+  fi
+  ( pokemon-colorscripts --no-title -r $POKEMON_SPRITE_GENS >| $_poke_cache.$$ 2>/dev/null \
+      && mv -f -- $_poke_cache.$$ $_poke_cache ) &!
+  unset _poke_cache
+fi
 
 # ==============================================================================
 # Powerlevel10k instant prompt — debe permanecer al inicio del archivo
@@ -163,4 +175,4 @@ function claude {
 }
 export ANTHROPIC_MODEL=opus
 
-source /usr/share/nvm/init-nvm.sh
+command -v fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"

@@ -38,6 +38,10 @@ Singleton {
     property double _prevNetT: 0
 
     property var coresPct: []        // [%, %, ...] uno por núcleo
+    // Hay un StatsPopup por monitor: se cuentan los visibles en vez de un bool
+    // compartido, para que cerrar uno no apague el detalle del otro.
+    property int  detailedUsers: 0
+    readonly property bool detailed: detailedUsers > 0
     property var _prevCores: ({})    // idx -> [idle, total]
 
     // El sensor de CPU depende de la máquina (k10temp en AMD, coretemp en Intel)
@@ -106,7 +110,7 @@ Singleton {
         } catch (e) {}
 
         // CPU por núcleo: líneas cpu0, cpu1, ... de /proc/stat
-        try {
+        if (root.detailed) try {
             const cores = [];
             const next = {};
             for (const line of statFile.text().split("\n")) {
@@ -152,7 +156,7 @@ Singleton {
                 const cols = line.split(":")[1].trim().split(/\s+/).map(Number);
                 rx += cols[0]; tx += cols[8];
             }
-            const tNow = root.uptimeSec; // segundos monotónicos aprox.
+            const tNow = Date.now() / 1000;
             if (root._prevNet && tNow > root._prevNetT) {
                 const dt = tNow - root._prevNetT;
                 root.netDown = (rx - root._prevNet[0]) / 1024 / dt;

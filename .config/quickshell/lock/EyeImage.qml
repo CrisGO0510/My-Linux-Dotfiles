@@ -1,5 +1,6 @@
 import QtQuick
 import Qt5Compat.GraphicalEffects
+import Quickshell
 
 Item {
     id: field
@@ -28,7 +29,7 @@ Item {
             anchors.centerIn: parent
             width: field.width * 1.12
             height: field.height * 1.12
-            source: "file:///home/cris/dotfiles/assets/fx/eyes.png"
+            source: "file://" + Quickshell.env("HOME") + "/dotfiles/assets/fx/eyes.png"
             fillMode: field.fillMode
             opacity: Math.min(0.40, field.baseOpacity * field.eyesOpacity)
             smooth: true

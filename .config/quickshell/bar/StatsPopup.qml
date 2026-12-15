@@ -27,7 +27,10 @@ PopupWindow {
     // auto-cierre al salir el cursor
     property bool entered: false
     Timer { id: closeTimer; interval: 250; onTriggered: if (!hover.hovered) root.visible = false }
-    onVisibleChanged: root.entered = false
+    onVisibleChanged: {
+        root.entered = false;
+        Sys.detailedUsers += visible ? 1 : -1;
+    }
 
     Item {
         id: wrapper

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 Item {
     id: root
@@ -16,7 +17,7 @@ Item {
         clip: true
         Image {
             id: scan
-            source: "file:///home/cris/dotfiles/assets/fx/scanlines.png"
+            source: "file://" + Quickshell.env("HOME") + "/dotfiles/assets/fx/scanlines.png"
             fillMode: Image.Tile
             width: parent.width
             height: parent.height + 3
@@ -33,7 +34,7 @@ Item {
         clip: true
         Image {
             id: grain
-            source: "file:///home/cris/dotfiles/assets/fx/noise.png"
+            source: "file://" + Quickshell.env("HOME") + "/dotfiles/assets/fx/noise.png"
             fillMode: Image.Tile
             width: parent.width + 256
             height: parent.height + 256

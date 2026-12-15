@@ -1,5 +1,5 @@
 -- Python LSP: pyright
--- Activación manual: descomentar la línea en config/lazy.lua
+-- Activo en config/lazy.lua; comentar su import para desactivarlo.
 -- Instalación del binario: :MasonInstall pyright (una sola vez)
 -- Treesitter (python) y formatter (black) ya viven en plugins/languages/
 

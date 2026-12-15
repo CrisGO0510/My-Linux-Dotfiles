@@ -12,8 +12,8 @@ map("n", "<Space>", "<NOP>", opts)
 
 map("t", "<C-Esc>", "<C-\\><C-n>", opts)
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Quitar resaltado de búsqueda" })
-map("n", "zl", "10zl", { desc = "Desplazar vista → 5 cols" })
-map("n", "zh", "10zh", { desc = "Desplazar vista ← 5 cols" })
+map("n", "zl", "10zl", { desc = "Desplazar vista → 10 cols" })
+map("n", "zh", "10zh", { desc = "Desplazar vista ← 10 cols" })
 map("n", "<leader>q", "<cmd>confirm qall<CR>", { desc = "Cerrar nvim" })
 
 wk.add({

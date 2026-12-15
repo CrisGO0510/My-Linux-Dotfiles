@@ -24,6 +24,7 @@ map D trash-confirm
 
 map gt cd ~/.local/share/Trash/files
 map gn cd ~/Documents/obsidian
+map gy &{{ printf '%s' "$fx" | wl-copy && lf -remote "send $id echo Ruta copiada" }}
 map ? ${{ glow -p ~/.config/lf/maps.md }}
 
 

@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # Set local configuration variables
 confDir="$HOME/.config"
@@ -6,12 +6,6 @@ step=5
 
 # El aviso de volumen/mute lo dibuja la barra: VolumeWidget.qml escucha a
 # Pipewire y asoma su tooltip. Por eso aqui no se manda ninguna notificacion.
-
-# Check if SwayNC is available, otherwise fall back to notify-send
-use_swaync=false
-if command -v swaync-client >/dev/null 2>&1; then
-    use_swaync=true
-fi
 
 # Define functions
 
@@ -54,7 +48,7 @@ change_volume() {
 
     case $device in
         "pamixer")
-            pamixer $srce -"$action" "$step"
+            pamixer ${srce:+"$srce"} -"$action" "$step"
             ;;
         "playerctl")
             playerctl --player="$srce" volume "$(awk -v step="$step" 'BEGIN {print step/100}')${delta}"
@@ -67,7 +61,7 @@ toggle_mute() {
 
     case $device in
         "pamixer")
-            pamixer $srce -t
+            pamixer ${srce:+"$srce"} -t
             ;;
         "playerctl")
             local volume_file="/tmp/$(basename "$0")_last_volume_${srce:-all}"
@@ -91,17 +85,9 @@ select_output() {
     if [ -n "$selection" ]; then
         device=$(pactl list sinks | grep -C2 -F "Description: $selection" | grep Name | cut -d: -f2 | xargs)
         if pactl set-default-sink "$device"; then
-            if $use_swaync; then
-                swaync-client -n --body "Audio device switched" --summary "Activated: $selection" --app-name "volumecontrol"
-            else
-                notify-send -t 2000 -r 2 -u low "Activated: $selection"
-            fi
+            notify-send -t 2000 -r 2 -u low "Activated: $selection"
         else
-            if $use_swaync; then
-                swaync-client -n --body "Failed to switch audio device" --summary "Error activating $selection" --app-name "volumecontrol" --urgency critical
-            else
-                notify-send -t 2000 -r 2 -u critical "Error activating $selection"
-            fi
+            notify-send -t 2000 -r 2 -u critical "Error activating $selection"
         fi
     else
         pactl list sinks | grep -ie "Description:" | awk -F ': ' '{print $2}' | sort

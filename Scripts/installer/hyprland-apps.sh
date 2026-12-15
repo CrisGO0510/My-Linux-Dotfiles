@@ -30,9 +30,8 @@ PACKAGES=(
     quickshell
 
     # Launcher y menú de power
-    rofi-wayland
+    rofi
     wlogout
-    swayosd-git
 
     # Audio
     pipewire
@@ -43,7 +42,7 @@ PACKAGES=(
 
     # Red
     networkmanager
-    nm-applet
+    network-manager-applet
 
     # Bluetooth
     bluez
@@ -69,6 +68,7 @@ PACKAGES=(
     udiskie
     jq
     socat
+    xdotool
     lm_sensors
     playerctl
     qt5ct
